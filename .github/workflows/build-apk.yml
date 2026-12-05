@@ -20,27 +20,22 @@ jobs:
           channel: 'stable'
 
       - name: Setup Java
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Generate Android files
+      - name: Check project information
         run: |
-          flutter create --platforms=android --project-name byoume --org com.example .
+          ls -la
+          flutter doctor
+          flutter pub get
 
-      - name: Fix Gradle permission
-        run: chmod +x android/gradlew
-
-      - name: Get dependencies
-        run: flutter pub get
-
-      - name: Build APK
-        run: flutter build apk --release
+      - name: Build APK VERBOSE MODE !!
+        run: flutter build apk --release --verbose
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: byoume-app
           path: build/app/outputs/flutter-apk/app-release.apk
-          
