@@ -26,10 +26,13 @@ jobs:
       - name: Generate Android folder
         run: flutter create --platforms=android --project-name byoume_app --org com.example .
 
-      - name: Setup Gradle
+      - name: Set Android SDK path
         run: |
-          cd android
-          chmod +x gradlew
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+          echo "flutter.sdk=$FLUTTER_ROOT" >> android/local.properties
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          FLUTTER_ROOT: /opt/hostedtoolcache/Flutter/3.24.x-stable/x64
 
       - name: Get dependencies
         run: flutter pub get
