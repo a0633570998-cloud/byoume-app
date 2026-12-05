@@ -1,5 +1,6 @@
 name: byoume_app
 description: A new Flutter project.
+publish_to: 'none'
 version: 1.0.0+1
 
 environment:
@@ -8,4 +9,4 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  supabase_flutter: ^2.0.0
+  supabase_flutter: ^2.3.4
