@@ -23,24 +23,35 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Generate Android folder
-        run: flutter create --platforms=android --project-name byoume_app --org com.example .
-
-      - name: Create gradle.properties
+      - name: Check project files
         run: |
-          mkdir -p android
+          echo "Checking lib folder..."
+          ls -la lib/
+          echo "Checking pubspec.yaml..."
+          cat pubspec.yaml
+
+      - name: Generate Android folder
+        run: flutter create --platforms=android --project-name byoume_app --org com.example --overwrite .
+
+      - name: Setup Gradle files
+        run: |
+          # สร้าง gradle.properties
           echo "org.gradle.jvmargs=-Xmx4G" > android/gradle.properties
           echo "android.useAndroidX=true" >> android/gradle.properties
           echo "android.enableJetifier=true" >> android/gradle.properties
+          # ให้สิทธิ์รัน gradlew
+          chmod +x android/gradlew
 
       - name: Get dependencies
         run: flutter pub get
 
-      - name: Build APK
+      - name: Build APK (verbose mode)
         run: flutter build apk --release --no-tree-shake-icons
+        continue-on-error: false
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: byoume-app
           path: build/app/outputs/flutter-apk/app-release.apk
