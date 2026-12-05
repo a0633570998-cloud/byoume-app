@@ -1,4 +1,5 @@
 name: Build APK
+
 on:
   push:
     branches: [ main ]
@@ -7,33 +8,35 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
-      
+
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.x'
           channel: 'stable'
-          
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-          
+
       - name: Generate Android folder
         run: flutter create --platforms=android --project-name byoume_app .
-        
+
+      - name: Setup Android permissions
+        run: cd android && chmod +x gradlew
+
       - name: Get dependencies
         run: flutter pub get
-        
+
       - name: Build APK
-        run: flutter build apk --release
-        
+        run: flutter build apk --release --no-tree-shake-icons
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: byoume-app
           path: build/app/outputs/flutter-apk/app-release.apk
-
-          
