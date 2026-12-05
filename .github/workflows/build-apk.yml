@@ -13,6 +13,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: 🟢 PRINT ALL FILES IN ROOT FOLDER !!
+        run: ls -la
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -25,17 +28,29 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Check project information
+      - name: 🟢 CHECK WHETHER THIS IS FLUTTER PROJECT !!
         run: |
-          ls -la
           flutter doctor
-          flutter pub get
+          echo "===== CHECK PUBSPEC ====="
+          if [ -f pubspec.yaml ]; then
+            echo "✅ FOUND pubspec.yaml !!"
+            cat pubspec.yaml
+          else
+            echo "❌ CANNOT FIND pubspec.yaml HERE !!"
+          fi
 
-      - name: Build APK VERBOSE MODE !!
-        run: flutter build apk --release --verbose
+      - name: 🟢 RUN FLUTTER ANALYZE ก่อน !!
+        run: flutter analyze
+
+      - name: 🟢 GET DEPENDENCIES !!
+        run: flutter pub get
+
+      - name: 🟢 BUILD APK !!
+        run: flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: byoume-app
           path: build/app/outputs/flutter-apk/app-release.apk
+          
