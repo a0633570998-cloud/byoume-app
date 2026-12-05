@@ -14,7 +14,7 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.x'
+          flutter-version: '3.24.5'
           channel: 'stable'
 
       - name: Setup Java
@@ -26,13 +26,12 @@ jobs:
       - name: Generate Android folder
         run: flutter create --platforms=android --project-name byoume_app --org com.example .
 
-      - name: Set Android SDK path
+      - name: Create gradle.properties
         run: |
-          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
-          echo "flutter.sdk=$FLUTTER_ROOT" >> android/local.properties
-        env:
-          ANDROID_HOME: /usr/local/lib/android/sdk
-          FLUTTER_ROOT: /opt/hostedtoolcache/Flutter/3.24.x-stable/x64
+          mkdir -p android
+          echo "org.gradle.jvmargs=-Xmx4G" > android/gradle.properties
+          echo "android.useAndroidX=true" >> android/gradle.properties
+          echo "android.enableJetifier=true" >> android/gradle.properties
 
       - name: Get dependencies
         run: flutter pub get
