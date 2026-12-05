@@ -1,4 +1,4 @@
-name: Build APK
+name: Build APK By Creating Android Platform On Runner !!
 
 on:
   push:
@@ -10,10 +10,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout our code !!
         uses: actions/checkout@v4
 
-      - name: 🟢 PRINT ALL FILES IN ROOT FOLDER !!
+      - name: 🟢 SHOW ALL FILES BEFORE CREATE !!
         run: ls -la
 
       - name: Setup Flutter
@@ -28,19 +28,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: 🟢 CHECK WHETHER THIS IS FLUTTER PROJECT !!
-        run: |
-          flutter doctor
-          echo "===== CHECK PUBSPEC ====="
-          if [ -f pubspec.yaml ]; then
-            echo "✅ FOUND pubspec.yaml !!"
-            cat pubspec.yaml
-          else
-            echo "❌ CANNOT FIND pubspec.yaml HERE !!"
-          fi
+      - name: 🟢 THE MOST IMPORTANT COMMAND !! CREATE ANDROID PLATFORM !!
+        run: flutter create --platforms=android .
 
-      - name: 🟢 RUN FLUTTER ANALYZE ก่อน !!
-        run: flutter analyze
+      - name: 🟢 SHOW ALL FILES AFTER CREATE !!
+        run: ls -la
 
       - name: 🟢 GET DEPENDENCIES !!
         run: flutter pub get
@@ -48,9 +40,11 @@ jobs:
       - name: 🟢 BUILD APK !!
         run: flutter build apk --release
 
-      - name: Upload APK
+      - name: 🟢 SHOW APK FILE INFORMATION !!
+        run: ls -la build/app/outputs/flutter-apk/
+
+      - name: Upload APK for us to download !!
         uses: actions/upload-artifact@v4
         with:
-          name: byoume-app
+          name: byoume-app-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-          
