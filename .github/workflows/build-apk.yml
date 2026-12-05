@@ -24,10 +24,12 @@ jobs:
           java-version: '17'
 
       - name: Generate Android folder
-        run: flutter create --platforms=android --project-name byoume_app .
+        run: flutter create --platforms=android --project-name byoume_app --org com.example .
 
-      - name: Setup Android permissions
-        run: cd android && chmod +x gradlew
+      - name: Setup Gradle
+        run: |
+          cd android
+          chmod +x gradlew
 
       - name: Get dependencies
         run: flutter pub get
