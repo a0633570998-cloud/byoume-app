@@ -12,9 +12,18 @@ jobs:
       
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.19.x'
+          flutter-version: '3.24.x'
           channel: 'stable'
           
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          
+      - name: Generate Android folder
+        run: flutter create --platforms=android .
+        
       - name: Get dependencies
         run: flutter pub get
         
@@ -26,4 +35,5 @@ jobs:
         with:
           name: byoume-app
           path: build/app/outputs/flutter-apk/app-release.apk
+
           
