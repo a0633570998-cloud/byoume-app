@@ -22,7 +22,7 @@ jobs:
           java-version: '17'
           
       - name: Generate Android folder
-        run: flutter create --platforms=android .
+        run: flutter create --platforms=android --project-name byoume_app .
         
       - name: Get dependencies
         run: flutter pub get
