@@ -1,4 +1,4 @@
-import 'regiser.dart';
+import 'register.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
