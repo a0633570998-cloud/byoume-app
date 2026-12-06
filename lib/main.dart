@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'config.dart';
+import 'features/byoume/auth/login.dart';
 
 void main() {
   runApp(const ByoumeApp());
@@ -25,13 +25,23 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("Byoume 💖")),
-      body: const Center(
+      body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text("สะพานเชื่อมผู้อ่านกับผู้สร้าง", style: TextStyle(fontSize: 22)),
-            SizedBox(height: 20),
-            Text("ดูของแท้ • พูดคุยอย่างสุขใจ • ส่งกำลังใจให้คนสร้างสรรค์ ❤️")
+            const Text("สะพานเชื่อมผู้อ่านกับผู้สร้าง", style: TextStyle(fontSize: 22)),
+            const SizedBox(height: 20),
+            const Text("ดูของแท้ • พูดคุยอย่างสุขใจ • ส่งกำลังใจให้คนสร้างสรรค์ ❤️"),
+            const SizedBox(height: 40),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const LoginPage()),
+                );
+              },
+              child: const Text("ไปหน้าเข้าสู่ระบบ"),
+            ),
           ],
         ),
       ),
