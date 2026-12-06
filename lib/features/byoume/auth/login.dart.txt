@@ -1,3 +1,4 @@
+import '../home/home_feed.dart';
 import 'register.dart';
 
 class LoginPage extends StatefulWidget {
@@ -54,7 +55,7 @@ class _LoginPageState extends State<LoginPage> {
 }const SizedBox(height:20),
 TextButton(
   onPressed: (){
-    Navigator.push(
+    Navigator.pushReplacement(...)
       context,
       MaterialPageRoute(builder: (context) => const RegisterPage()),
     );
