@@ -1,3 +1,5 @@
+import 'create_post.dart';
+import '../models/post_model.dart':
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -51,4 +53,58 @@ class _HomeFeedPageState extends State<HomeFeedPage> {
     );
   }
 }
+List<PostModel> postList = [];
+bool isLoadingFeed = true;
+
+Future<void> loadFeed() async {
+  final response = await Supabase.instance.client
+      .from('posts')
+      .select()
+      .order('created_at', ascending: false);
+
+  setState(() {
+    postList = (response as List).map((item) => PostModel.fromJson(item)).toList();
+    isLoadingFeed = false;
+  });
+}
+@override
+void initState() {
+  super.initState();
+  loadFeed();
+}
+body: isLoadingFeed
+    ? const Center(child: CircularProgressIndicator())
+    : ListView.builder(
+        padding: const EdgeInsets.all(20),
+        itemCount: postList.length,
+        itemBuilder: (context, index) {
+          final post = postList[index];
+          return Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("👤 ${post.userName ?? post.userId}", style: const TextStyle(fontWeight: FontWeight.bold)),
+                  const SizedBox(height:8),
+                  Text(post.content),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+floatingActionButton: FloatingActionButton(
+  onPressed: () async {
+    final refresh = await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const CreatePostPage()),
+    );
+    if (refresh == true) {
+      loadFeed();
+    }
+  },
+  child: const Icon(Icons.add),
+),
+
 
