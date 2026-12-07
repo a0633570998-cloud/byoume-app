@@ -1,5 +1,5 @@
 import 'create_post.dart';
-import '../models/post_model.dart':
+import '../models/post_model.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -58,12 +58,47 @@ bool isLoadingFeed = true;
 
 Future<void> loadFeed() async {
   final response = await Supabase.instance.client
-      .from('posts')
+      .from('posts_with_like_info')
       .select()
       .order('created_at', ascending: false);
 
   setState(() {
-    postList = (response as List).map((item) => PostModel.fromJson(item)).toList();
+      List<PostModel> tempList = [];
+  final user = Supabase.instance.client.auth.currentUser;
+
+  for (var json in response) {
+    bool liked = false;
+
+    if (user != null) {
+      final checkLike = await Supabase.instance.client
+          .from('post_likes')
+          .select()
+          .eq('post_id', json['id'])
+          .eq('user_id', user.id);
+
+      if (checkLike.isNotEmpty) {
+        liked = true;
+      }
+    }
+
+    tempList.add(PostModel(
+      id: json['id'].toString(),
+      userId: json['user_id'].toString(),
+      userName: json['user_name'],
+      content: json['content'],
+      imageUrl: json['image_url'],
+      createdAt: DateTime.parse(json['created_at']),
+      likeCount: json['like_count'] ?? 0,
+      isLikedByMe: liked,
+    ));
+  }
+
+  setState(() {
+    postList = tempList;
+    isLoadingFeed = false;
+  });
+
+
     isLoadingFeed = false;
   });
 }
