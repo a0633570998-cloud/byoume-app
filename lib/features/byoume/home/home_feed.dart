@@ -75,25 +75,45 @@ void initState() {
 body: isLoadingFeed
     ? const Center(child: CircularProgressIndicator())
     : ListView.builder(
-        padding: const EdgeInsets.all(20),
-        itemCount: postList.length,
-        itemBuilder: (context, index) {
-          final post = postList[index];
-          return Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text("👤 ${post.userName ?? post.userId}", style: const TextStyle(fontWeight: FontWeight.bold)),
-                  const SizedBox(height:8),
-                  Text(post.content),
-                ],
-              ),
+  padding: const EdgeInsets.all(20),
+  itemCount: postList.length,
+  itemBuilder: (context, index) {
+    final post = postList[index];
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "👤 ${post.userName ?? post.userId}",
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
-          );
-        },
+            const SizedBox(height: 8),
+            Text(post.content),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                IconButton(
+                  onPressed: () => toggleLike(post.id),
+                  icon: Icon(
+                    post.isLikedByMe ? Icons.favorite : Icons.favorite_border,
+                    color: post.isLikedByMe ? Colors.red : Colors.grey,
+                  ),
+                ),
+                Text("❤️ ${post.likeCount}"),
+              ],
+            )
+          ],
+        ),
       ),
+    );
+
+  },
+);
+
+
 floatingActionButton: FloatingActionButton(
   onPressed: () async {
     final refresh = await Navigator.push(
@@ -106,5 +126,35 @@ floatingActionButton: FloatingActionButton(
   },
   child: const Icon(Icons.add),
 ),
+Future<void> toggleLike(String postId) async {
+  final user = Supabase.instance.client.auth.currentUser;
+  if(user == null) return;
 
+  try{
+    final exist = await Supabase.instance.client
+        .from('post_likes')
+        .select()
+        .eq('post_id', postId)
+        .eq('user_id', user.id);
 
+    if(exist.isNotEmpty){
+      // ❌ ยกเลิกไลค์
+      await Supabase.instance.client
+          .from('post_likes')
+          .delete()
+          .eq('post_id', postId)
+          .eq('user_id', user.id);
+    }else{
+      // ✅ กดไลค์
+      await Supabase.instance.client.from('post_likes').insert({
+        'post_id': postId,
+        'user_id': user.id,
+      });
+    }
+    loadFeed(); // โหลด Feed ใหม่เพื่ออัปเดตค่า!!
+  }catch(e){
+    if(mounted){
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("ผิดพลาด: $e")));
+    }
+  }
+}

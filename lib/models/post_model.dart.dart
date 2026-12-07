@@ -5,7 +5,8 @@ class PostModel {
   final String content;
   final String? imageUrl;
   final DateTime createdAt;
-
+  final int likeCount;
+  final bool isLikedByme;
   PostModel({
     required this.id,
     required this.userId,
@@ -13,9 +14,9 @@ class PostModel {
     this.imageUrl,
     required this.content,
     required this.createdAt,
+    this.likeCount = 0,
+    this.isLikedByMe = false,
   });
-
-  // แปลงข้อมูลจาก JSON ของ Supabase มาเป็น Object ของเรา
   factory PostModel.fromJson(Map<String, dynamic> json) {
     return PostModel(
       id: json['id'].toString(),
@@ -24,6 +25,8 @@ class PostModel {
       content: json['content'],
       imageUrl: json['image_url'],
       createdAt: DateTime.parse(json['created_at']),
-    );
+      likeCout: json['like_count'] ??0,
+      isLikedByMe:json['is_liked_by_me'] ?? false,
+);
   }
 }
